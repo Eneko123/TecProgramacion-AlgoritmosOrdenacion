@@ -3,20 +3,30 @@
 
 #include <iostream>
 
+int arr[] = { 5, 2, 9, 1, 5, 6 };
+int n = 6;
+
 int main()
 {
-	int arr[] = { 5, 2, 9, 1, 5, 6 };
-	int min = arr[0];
-	int max = sizeof(arr);
+	int* sortedArray = BubleShort(arr, n);
 
-	for (int i = 0; i < min; i++) {
-		if (arr[i] < min) {
-			min = arr[i];
-		}
+
+	std::cout << "array = [ ";
+	for (int i = 0; i < n; ++i) {
+		std::cout << sortedArray[i] << ", ";
 	}
+	std::cout << "]" << std::endl;
 
+	return 0;
+}
 
-    std::cout << "Hello World!\n";
+int *BubleShort(int array[], int n)
+{
+	for (int i = 0; i < n - 1; i++)
+		for (int j = 0; j < n - i - 1; j++)
+			if (array[j] > array[j + 1])
+				std::swap(array[j], array[j + 1]);
+	return array;
 }
 
 // Ejecutar programa: Ctrl + F5 o menú Depurar > Iniciar sin depurar
